@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Veranstaltungen": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "datum"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da es nur Stammdaten ohne numerische Berechnungskette oder Datumspaar gibt."
+    },
+    "Interaktionen": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es keine Datumspaare, Mengen oder Preise gibt und das Feld nummer der Veranstaltung keine Berechnung ergibt."
+    },
+    "Rückmeldungen": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "zeitstempel"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es keine numerische Kette oder Datumspaare gibt; der Zeitstempel startet mit dem aktuellen Zeitpunkt."
+    },
+    "Zusammenfassungen": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "zeitstempel"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da nur Verknüpfung und Textfelder ohne numerische Werte vorhanden sind."
+    }
+  }
+}

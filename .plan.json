@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du führst Veranstaltungen mit einem Typ (z. B. Ideen, Fragen, Finale Statements); der Name entsteht automatisch aus Typ und Nummer. Zu jeder Veranstaltung legst du Interaktionen an, mit Fragestellung sowie einem Prompt am Anfang und einem am Ende. Teilnehmer ohne Login geben Rückmeldungen mit Antwort, Anmerkung, Bewertung bzw. Priorität und einem selbst gewählten Kürzel, optional mit E-Mail. Per Klick im Dashboard entsteht aus den Rückmeldungen einer Interaktion eine Zusammenfassung mit Prompts, die du anpassen kannst. Sie dient als Eingabe für ein Sprachmodell, dessen Ergebnis im Feld Ergebnis landet.",
+    "outside_users": [
+      {
+        "who": "Teilnehmer",
+        "does": "geben Rückmeldungen zu einer Interaktion mit Antwort, Anmerkung, Bewertung und Kürzel, freiwillig mit E-Mail"
+      }
+    ],
+    "roles": [
+      "Organisator"
+    ],
+    "main_tasks": [
+      "Veranstaltung anlegen",
+      "Interaktion mit Prompts anlegen",
+      "Rückmeldungen einsehen",
+      "Zusammenfassung erzeugen und Ergebnis erstellen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Organisator",
+        "role": "administrator",
+        "apps": [
+          "veranstaltungen",
+          "interaktionen",
+          "rueckmeldungen",
+          "zusammenfassungen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "veranstaltung-anlegen",
+      "label": {
+        "de": "Veranstaltung anlegen",
+        "en": "Create event"
+      },
+      "description": "Eine Veranstaltung mit Typ und optionalen Angaben anlegen. Der Name und die Nummer entstehen automatisch.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "veranstaltungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "typ": "user",
+            "datum": "user",
+            "thema": "user",
+            "ort": "user",
+            "weitere_informationen": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [
+        "veranstaltungen.typ"
+      ],
+      "brief": "# Flow `veranstaltung-anlegen` — Veranstaltung anlegen\nEine Veranstaltung mit Typ und optionalen Angaben anlegen. Der Name und die Nummer entstehen automatisch.\n\n## Your hook — import it, never rebuild what it owns\n`import { useVeranstaltungAnlegenFlow } from '@/lib/journey/flows/VeranstaltungAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Typ der Veranstaltung wählen\n2. Datum, Thema, Ort und weitere Informationen optional erfassen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `veranstaltungen`:\n    - `typ`: the user enters it (bind it through the layer: form.field/…) — **REQUIRED in this flow** (mark it required and validate it before the step advances, whatever the app's base view says): tool `veranstaltung-benennen` → `name` cannot be built without it\n    - `datum`: the user enters it (bind it through the layer: form.field/…)\n    - `thema`: the user enters it (bind it through the layer: form.field/…)\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `weitere_informationen`: the user enters it (bind it through the layer: form.field/…)\n\n## Success page\n- shows: `veranstaltungen.name`, `veranstaltungen.typ`\n- next flows to offer: `interaktion-anlegen`\n\n## Never write these — another flow or a tool owns them\n- `interaktionen.veranstaltung` (owner: intent `interaktion-anlegen`)\n- `interaktionen.titel` (owner: intent `interaktion-anlegen`)\n- `interaktionen.prompt_am_anfang` (owner: intent `interaktion-anlegen`)\n- `interaktionen.prompt_am_ende` (owner: intent `interaktion-anlegen`)\n- `zusammenfassungen.interaktion` (owner: intent `zusammenfassung-erzeugen`)\n- `zusammenfassungen.zeitstempel` (owner: intent `zusammenfassung-erzeugen`)\n- `zusammenfassungen.zusammenfassung` (owner: intent `zusammenfassung-erzeugen`)\n- `veranstaltungen.nummer` (owner: tool `veranstaltung-benennen`)\n- `veranstaltungen.name` (owner: tool `veranstaltung-benennen`)\n- `zusammenfassungen.ergebnis` (owner: tool `ergebnis-per-sprachmodell`)\n"
+    },
+    {
+      "slug": "interaktion-anlegen",
+      "label": {
+        "de": "Interaktion anlegen",
+        "en": "Create interaction"
+      },
+      "description": "Zu einer Veranstaltung eine Interaktion mit Fragestellung und beiden Prompts anlegen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "interaktionen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "veranstaltung": "picked",
+            "titel": "user",
+            "prompt_am_anfang": "user",
+            "prompt_am_ende": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `interaktion-anlegen` — Interaktion anlegen\nZu einer Veranstaltung eine Interaktion mit Fragestellung und beiden Prompts anlegen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useInteraktionAnlegenFlow } from '@/lib/journey/flows/InteraktionAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: veranstaltung), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Veranstaltung wählen\n2. Titel oder Fragestellung eingeben\n3. Prompt am Anfang und Prompt am Ende eingeben\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `interaktionen`:\n    - `veranstaltung`: from the record the user picks in this flow\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `prompt_am_anfang`: the user enters it (bind it through the layer: form.field/…)\n    - `prompt_am_ende`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `veranstaltungen` columns name, typ, datum, thema\n\n## Success page\n- shows: `interaktionen.titel`, `interaktionen.veranstaltung`\n- next flows to offer: `zusammenfassung-erzeugen`\n\n## Never write these — another flow or a tool owns them\n- `veranstaltungen.typ` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.datum` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.thema` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.ort` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.weitere_informationen` (owner: intent `veranstaltung-anlegen`)\n- `zusammenfassungen.interaktion` (owner: intent `zusammenfassung-erzeugen`)\n- `zusammenfassungen.zeitstempel` (owner: intent `zusammenfassung-erzeugen`)\n- `zusammenfassungen.zusammenfassung` (owner: intent `zusammenfassung-erzeugen`)\n- `veranstaltungen.nummer` (owner: tool `veranstaltung-benennen`)\n- `veranstaltungen.name` (owner: tool `veranstaltung-benennen`)\n- `zusammenfassungen.ergebnis` (owner: tool `ergebnis-per-sprachmodell`)\n"
+    },
+    {
+      "slug": "zusammenfassung-erzeugen",
+      "label": {
+        "de": "Zusammenfassung erzeugen",
+        "en": "Create summary"
+      },
+      "description": "Aus den Rückmeldungen einer Interaktion eine Zusammenfassung mit Prompt am Anfang, Rückmeldungen und Prompt am Ende erzeugen. Sie kann angepasst werden und dient als Eingabe für ein Sprachmodell.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "zusammenfassungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "interaktion": "picked",
+            "zeitstempel": "derived:now",
+            "zusammenfassung": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [
+        "zusammenfassungen.zusammenfassung"
+      ],
+      "brief": "# Flow `zusammenfassung-erzeugen` — Zusammenfassung erzeugen\nAus den Rückmeldungen einer Interaktion eine Zusammenfassung mit Prompt am Anfang, Rückmeldungen und Prompt am Ende erzeugen. Sie kann angepasst werden und dient als Eingabe für ein Sprachmodell.\n\n## Your hook — import it, never rebuild what it owns\n`import { useZusammenfassungErzeugenFlow } from '@/lib/journey/flows/ZusammenfassungErzeugen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: interaktion), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Interaktion wählen\n2. Zusammenfassung mit Prompts und Rückmeldungen prüfen und bei Bedarf anpassen\n3. Speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `zusammenfassungen`:\n    - `interaktion`: from the record the user picks in this flow\n    - `zeitstempel`: derived: now() — set it in the plan step, never ask\n    - `zusammenfassung`: the user enters it (bind it through the layer: form.field/…) — **REQUIRED in this flow** (mark it required and validate it before the step advances, whatever the app's base view says): tool `ergebnis-per-sprachmodell` → `ergebnis` cannot be built without it\n\n## Reads\n- `interaktionen` columns titel, veranstaltung, prompt_am_anfang, prompt_am_ende\n- `rueckmeldungen` columns antwort, anmerkung, bewertung_prio, kuerzel\n\n## Success page\n- shows: `zusammenfassungen.zusammenfassung`, `zusammenfassungen.ergebnis`\n\n## Never write these — another flow or a tool owns them\n- `veranstaltungen.typ` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.datum` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.thema` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.ort` (owner: intent `veranstaltung-anlegen`)\n- `veranstaltungen.weitere_informationen` (owner: intent `veranstaltung-anlegen`)\n- `interaktionen.veranstaltung` (owner: intent `interaktion-anlegen`)\n- `interaktionen.titel` (owner: intent `interaktion-anlegen`)\n- `interaktionen.prompt_am_anfang` (owner: intent `interaktion-anlegen`)\n- `interaktionen.prompt_am_ende` (owner: intent `interaktion-anlegen`)\n- `veranstaltungen.nummer` (owner: tool `veranstaltung-benennen`)\n- `veranstaltungen.name` (owner: tool `veranstaltung-benennen`)\n- `zusammenfassungen.ergebnis` (owner: tool `ergebnis-per-sprachmodell`)\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "rueckmeldung-geben",
+      "purpose": "Teilnehmer öffnen den Link zu einer Interaktion, sehen deren Titel bzw. Fragestellung und geben ihre Antwort ab. Sie können eine Anmerkung und eine Bewertung bzw. Priorität ergänzen. Sie vergeben sich selbst ein Kürzel, optional mit E-Mail, damit ihre Rückmeldungen einer Person zugeordnet werden können. Den Zeitstempel setzt ein Werkzeug beim Eingang.",
+      "designed": true,
+      "view": true,
+      "publish": false,
+      "lists": [
+        {
+          "entity": "interaktionen",
+          "columns": [
+            "titel",
+            "veranstaltung"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "rueckmeldungen",
+          "fields": {
+            "interaktion": "picked",
+            "antwort": "user",
+            "anmerkung": "user",
+            "bewertung_prio": "user",
+            "kuerzel": "user",
+            "email": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "email",
+              "when": "kuerzel",
+              "values": [],
+              "op": "filled",
+              "required": false,
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": {
+        "name": "interaktion",
+        "entity": "interaktionen",
+        "label_field": "titel"
+      },
+      "door_per_record": {
+        "entity": "interaktionen",
+        "param": "tor",
+        "link_param": "interaktion",
+        "refs": {
+          "rueckmeldungen": "interaktion"
+        }
+      },
+      "vote": null,
+      "entry": {
+        "entity": "rueckmeldungen",
+        "fields": [
+          {
+            "key": "antwort",
+            "required": true
+          },
+          {
+            "key": "anmerkung",
+            "required": false
+          },
+          {
+            "key": "bewertung_prio",
+            "required": false
+          },
+          {
+            "key": "kuerzel",
+            "required": false
+          },
+          {
+            "key": "email",
+            "required": false,
+            "when": {
+              "field": "kuerzel",
+              "values": [],
+              "op": "filled"
+            }
+          }
+        ],
+        "linkRef": {
+          "field": "interaktion",
+          "preset": true
+        },
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `rueckmeldung-geben` — you draw its view\nTeilnehmer öffnen den Link zu einer Interaktion, sehen deren Titel bzw. Fragestellung und geben ihre Antwort ab. Sie können eine Anmerkung und eine Bewertung bzw. Priorität ergänzen. Sie vergeben sich selbst ein Kürzel, optional mit E-Mail, damit ihre Rückmeldungen einer Person zugeordnet werden können. Den Zeitstempel setzt ein Werkzeug beim Eingang.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Für eine Veranstaltung sollen die Teilnehmern die Möglichkeit erhalten, zu interagieren, Feedback zu geben und dann eine Zusammenfassung zu erhalten.\n> Veranstaltung.\n> Das Datum, das Thema, der Ort, und ähnliche wichtige Informationen können bei der Veranstaltung optional hinterlegt werden.\n> Die Entität Interaktion ist mit der Veranstaltung verbunden (verweist auf die Veranstaltung).\n\n## Your hook — everything the page DOES is in it\n`import { useRueckmeldungGebenPage } from '@/lib/journey/pages/RueckmeldungGeben';` then `const page = useRueckmeldungGebenPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/RueckmeldungGebenView.tsx` with `export default function RueckmeldungGebenView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`RueckmeldungGebenPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading` and `page.lead` are the page's title and description: the OWNER changes them in the page settings without a build, so they are binding — draw them from the hook as they come, never a typed text in their place (a planned lead below is shown only where `page.lead` is empty); `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `rueckmeldungen`, through `page.entry`\n- `antwort` „Antwort“ (required): `<Bound form={page.entry.form} name=… />`\n- `anmerkung` „Anmerkung“: `<Bound form={page.entry.form} name=… />`\n- `bewertung_prio` „Bewertung / Priorität“: `<Bound form={page.entry.form} name=… />`\n- `kuerzel` „Kürzel“: `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail (freiwillig)“: `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## Built like a flow page — steps, the sent screen\n- `page.entry.wizard` is set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - `wizard.kinds[i]` says WHOSE fields step i asks: 'main' → `page.entry.form`; 'parent' → `page.entry.parent.form` (title `page.entry.parent.label`); 'children' / 'also' → `page.entry.children` / `page.entry.also`, drawn exactly as the reference draws them. A step drawn with another record's form is empty and its „Weiter“ refuses — the visitor is stuck;\n  - no „Prüfen“ step (the plan has none): the LAST input step has no StepNav — „Zurück“ (`wizard.go(n - 1)`) and the send button calling `page.entry.send()`, as the reference's `last` branch;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- The plan's steps (the hook holds them in this order):\n  1. „Rückmeldung“: `antwort`, `anmerkung`, `bewertung_prio`\n  2. „Über dich“: `kuerzel`, `email`\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n## One record per link\n- The page opens as `#/public/rueckmeldung-geben?interaktion=<id>` and shows ONE `interaktionen` record and what belongs to it — no search, no filter, no count over that one record; the record IS the page's subject. Where the purpose above speaks of all records, a search or filters, the link wins: the page shows what this one record holds (G5 on 0.0.670: a programme per event drew a search over one event).\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## The planned words — a proposal\n- The plan proposed these texts for this page. Take each one as it stands (translate nothing, add no second sentence that says the same) — unless it promises something this page does not have (a map to tap that is not drawn, steps the page does not have, a search or filter the hook does not offer, a result it does not show). Then write a short sentence that says what the page really does; never keep a promise the hook does not keep:\n- the lead under the heading: „Schreib auf, was dir zur Frage einfällt – ein paar Sätze genügen.“\n- the sentence above the form: „Deine Rückmeldung“\n- the send button: „Rückmeldung senden“\n- the thanks after the send: „Danke für deine Rückmeldung!“\n- the button for another entry: „Weitere Rückmeldung geben“\n- label of `antwort`: „Deine Antwort“\n- label of `anmerkung`: „Anmerkung“\n- label of `bewertung_prio`: „Bewertung / Priorität“\n- label of `kuerzel`: „Dein Kürzel“\n- label of `email`: „E-Mail (freiwillig)“\n- placeholder of `antwort`: „Was möchtest du uns sagen?“\n- placeholder of `anmerkung`: „Noch etwas dazu? (optional)“\n- placeholder of `bewertung_prio`: „Zahl, z. B. 1 bis 5“\n- placeholder of `kuerzel`: „Selbst gewählt, z. B. Initialen“\n- placeholder of `email`: „Nur, wenn wir deine Rückmeldungen zuordnen dürfen“\n\n## Real examples\n- `.smoke/records.json` holds up to five real records of `interaktionen` (`{entity: [{id, fields}]}`) when the app has some — read it ONCE to see how long names are, which fields are empty, what a date looks like. Draw for data like that; never copy a record into the page.\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/RueckmeldungGebenView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "veranstaltung-benennen",
+      "purpose": "Vergibt Nummer und Namen einer neuen Veranstaltung. Die Nummer ist die höchste bereits vergebene Nummer desselben Typs plus 1, der Name setzt sich aus dem Typ und der Nummer zusammen."
+    },
+    {
+      "id": "ergebnis-per-sprachmodell",
+      "purpose": "Fragt ein Sprachmodell mit dem Text der Zusammenfassung (Prompt am Anfang, Rückmeldungen, Prompt am Ende) und schreibt die Antwort in das Feld Ergebnis. Läuft von Hand je Zusammenfassung über Aktionen, einen Datensatz pro Lauf. Liest den Datensatz vor dem Speichern neu und verwirft das Ergebnis, wenn der Text zwischenzeitlich geändert wurde."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Rückmeldungen und Veranstaltungen als Liste ansehen, suchen und filtern",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Rückmeldungen einer Person über Kürzel oder E-Mail finden",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Zusammenfassung anpassen",
+      "feature": "record_form"
+    }
+  ],
+  "ownership": {
+    "veranstaltungen": {
+      "typ": "intent:veranstaltung-anlegen",
+      "datum": "intent:veranstaltung-anlegen",
+      "thema": "intent:veranstaltung-anlegen",
+      "ort": "intent:veranstaltung-anlegen",
+      "weitere_informationen": "intent:veranstaltung-anlegen",
+      "nummer": "tool:veranstaltung-benennen",
+      "name": "tool:veranstaltung-benennen"
+    },
+    "interaktionen": {
+      "veranstaltung": "intent:interaktion-anlegen",
+      "titel": "intent:interaktion-anlegen",
+      "prompt_am_anfang": "intent:interaktion-anlegen",
+      "prompt_am_ende": "intent:interaktion-anlegen"
+    },
+    "zusammenfassungen": {
+      "interaktion": "intent:zusammenfassung-erzeugen",
+      "zeitstempel": "intent:zusammenfassung-erzeugen",
+      "zusammenfassung": "intent:zusammenfassung-erzeugen",
+      "ergebnis": "tool:ergebnis-per-sprachmodell"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Veranstaltungen mit ihren Interaktionen",
+      "Anzahl Rückmeldungen je Interaktion",
+      "Button zum Erzeugen einer Zusammenfassung je Interaktion",
+      "Zusammenfassungen mit Ergebnis"
+    ],
+    "hints": [
+      "Der Name der Veranstaltung wird aus Typ und Nummer gebildet",
+      "Zusammenfassung enthält Prompt am Anfang, die Rückmeldungen und Prompt am Ende"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

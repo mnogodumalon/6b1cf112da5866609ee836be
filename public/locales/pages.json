@@ -1,0 +1,40 @@
+{
+  "pages": {
+    "en": {
+      "Alle": "All",
+      "Alle Zusammenfassungen haben ein Ergebnis.": "All summaries have a result.",
+      "Alle {0} anzeigen": "Show all {0}",
+      "Bereit zum Zusammenfassen": "Ready to summarize",
+      "Ergebnis ausstehend": "Result pending",
+      "Ergebnis eintragen": "Enter result",
+      "Ergebnis fehlt": "Result missing",
+      "Ergebnis mit Sprachmodell erstellen": "Generate result with language model",
+      "Erste Veranstaltung anlegen": "Create first event",
+      "Interaktion": "Interaction",
+      "Keine Interaktion passt zum Filter.": "No interaction matches the filter.",
+      "Keine Veranstaltung passt zum gewählten Filter.": "No event matches the selected filter.",
+      "Leg deine erste Veranstaltung an — der Name entsteht automatisch aus Typ und Nummer.": "Create your first event — the name is generated automatically from type and number.",
+      "Noch kein Ergebnis eingetragen.": "No result entered yet.",
+      "Noch keine Interaktion — lege die erste Fragestellung an.": "No interactions yet — create the first question.",
+      "Noch keine Rückmeldungen — teile den QR-Code einer Interaktion mit den Teilnehmern.": "No responses yet — share an interaction's QR code with the participants.",
+      "Noch keine Rückmeldungen — teile den QR-Code einer Interaktion.": "No responses yet — share an interaction's QR code.",
+      "Noch keine Veranstaltung angelegt.": "No events created yet.",
+      "Noch nichts da: Lege eine Veranstaltung an, füge Interaktionen hinzu und sammle Rückmeldungen ein.": "Nothing here yet: create an event, add interactions, and collect responses.",
+      "Rückmeldungen heute": "Responses today",
+      "Veranstaltung anlegen": "Create event",
+      "Weniger anzeigen": "Show less",
+      "Zuletzt eingegangen": "Most recently received",
+      "Zuletzt hat {0} bei „{1}“ geantwortet.": "Most recently, {0} responded to \"{1}\".",
+      "Zusammenfassen": "Summarize",
+      "Zusammenfassung": "Summary",
+      "Zusammenfassung erzeugen": "Generate summary",
+      "Zusammenfassung vom": "Summary from",
+      "anonym": "anonymous",
+      "jemand": "someone",
+      "{0} heute": "{0} today",
+      "{0} warten auf eine Zusammenfassung.": "{0} awaiting a summary.",
+      "{0} wartet auf eine Zusammenfassung.": "{0} awaiting a summary."
+    }
+  },
+  "v": 1
+}

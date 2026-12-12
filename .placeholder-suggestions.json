@@ -1,0 +1,32 @@
+{
+  "VeranstaltungenDialog.tsx": {
+    "typ": "z. B. Ideen, Impulse",
+    "nummer": "z. B. 1",
+    "name": "z. B. Ideen 1",
+    "datum": "Wann findet es statt?",
+    "thema": "z. B. Zukunft der Zusammenarbeit",
+    "ort": "z. B. Seminarraum Berlin",
+    "weitere_informationen": "Weitere Hinweise zur Veranstaltung"
+  },
+  "InteraktionenDialog.tsx": {
+    "veranstaltung": "Welche Veranstaltung?",
+    "titel": "z. B. Wie läuft der Check-in?",
+    "prompt_am_anfang": "Text vor dem Inhalt",
+    "prompt_am_ende": "Text nach dem Inhalt"
+  },
+  "RueckmeldungenDialog.tsx": {
+    "interaktion": "Welche Interaktion?",
+    "zeitstempel": "Wann kam die Rückmeldung?",
+    "antwort": "Was wurde geantwortet?",
+    "anmerkung": "Interne Notizen",
+    "bewertung_prio": "z. B. 3",
+    "kuerzel": "z. B. RM-01",
+    "email": "z. B. name@beispiel.de"
+  },
+  "ZusammenfassungenDialog.tsx": {
+    "zeitstempel": "Wann wurde es erstellt?",
+    "interaktion": "Welche Interaktion?",
+    "zusammenfassung": "Text und Prompt der Zusammenfassung",
+    "ergebnis": "Was kam dabei heraus?"
+  }
+}

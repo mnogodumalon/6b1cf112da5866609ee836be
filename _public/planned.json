@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "rueckmeldung-geben",
+      "component": "designed/RueckmeldungGeben",
+      "title": "Deine Rückmeldung zur Veranstaltung",
+      "endpoints": [
+        {
+          "entity": "interaktionen",
+          "op": "list",
+          "fields": [
+            "titel",
+            "veranstaltung"
+          ]
+        },
+        {
+          "entity": "rueckmeldungen",
+          "op": "create",
+          "fields": [
+            "interaktion",
+            "antwort",
+            "anmerkung",
+            "bewertung_prio",
+            "kuerzel",
+            "email"
+          ],
+          "typed": [
+            "anmerkung",
+            "bewertung_prio",
+            "kuerzel",
+            "email"
+          ]
+        }
+      ],
+      "link_param": {
+        "name": "interaktion",
+        "entity": "interaktionen",
+        "label_field": "titel"
+      },
+      "door_per_record": true
+    }
+  ]
+}

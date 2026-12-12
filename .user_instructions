@@ -1,0 +1,60 @@
+Für eine Veranstaltung sollen die Teilnehmern die Möglichkeit erhalten, zu interagieren, Feedback zu geben und dann eine Zusammenfassung zu erhalten.
+
+Es braucht also folgende Entitäten:
+
+Veranstaltung.
+
+Hat einen Typ und der Typ wird für den Namen zusammen mit einer Zahl verwendet. Man muss sich also nicht erst einen Namen ausdenken.
+
+Als Typen kommen infrage:
+
+Vorbereitungen
+
+Erwartungen.
+
+Ideen
+
+Impulse
+
+Fragen
+
+Finales Statements (hier kann beispielsweise dem Kürzel freiwillig eine E-Mail zugeordnet werden)
+
+
+
+Das Datum, das Thema, der Ort, und ähnliche wichtige Informationen können bei der Veranstaltung optional hinterlegt werden.
+
+Die Entität Interaktion ist mit der Veranstaltung verbunden (verweist auf die Veranstaltung).
+
+Es gibt einen Prompt-am-Anfang und Prompt-am-Ende. Also zwei Felder.
+
+Diese beiden Prompts werden vor die Interaktionen und nach den Interaktionen für eine Zusammenfassung positioniert.
+
+Feedback
+
+Feedback ist eine Interaktion zugeordnet.
+
+Es enthält die Felder:
+
+Zeitstempel.
+
+Antwort.
+
+Anmerkung
+
+Bewertung/Prio
+
+Kürzel (dies vergibt ein Teilnehmer selbst, am Ende kann eine E-Mail angegeben werden und damit alle Feedbecks einer Person zugeordnet werden. Dies ist jedoch freiwillig.)
+
+
+Zusammenfassung
+
+Felder:
+
+Zeitstempel (wird gesetzt, nach einem Button, click im Dashboard)
+
+Zuordnung zur Interaktion.
+
+Zusammenfassung (inklusive prompt), diese kann angepasst werden. Sie dient dann zum Input in ein LLM.
+
+Ergebnis (das, war es ein LLM liefert, wenn die Zusammenfassung als Input gegeben wurde).
